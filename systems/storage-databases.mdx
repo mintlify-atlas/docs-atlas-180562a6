@@ -1,0 +1,132 @@
+---
+title: 'Storage & Databases'
+description: 'Essential papers and systems for distributed storage and database architectures'
+icon: 'database'
+---
+
+<Info>
+These foundational papers describe production systems that have influenced the state of active research and the design of modern distributed databases.
+</Info>
+
+## Core Papers
+
+The following papers are seminal works that have shaped how we build distributed storage and database systems today.
+
+<CardGroup cols={2}>
+  <Card title="Dynamo" icon="aws" href="https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf">
+    Amazon's highly available key-value store that solved the problem of fault tolerance in an elegant way
+  </Card>
+  
+  <Card title="Bigtable" icon="google" href="http://static.googleusercontent.com/media/research.google.com/en//archive/bigtable-osdi06.pdf">
+    Google's distributed storage system for structured data
+  </Card>
+  
+  <Card title="Google File System" icon="folder" href="http://static.googleusercontent.com/external_content/untrusted_dlcp/research.google.com/en/us/archive/gfs-sosp2003.pdf">
+    The foundational distributed file system that powers Google's infrastructure
+  </Card>
+  
+  <Card title="Cassandra" icon="circle-nodes" href="http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.161.6751&rep=rep1&type=pdf">
+    A decentralized structured storage system heavily inspired by Dynamo, now open source
+  </Card>
+</CardGroup>
+
+## Amazon Dynamo
+
+<Accordion title="Why Dynamo is Essential Reading">
+  It is very rare for a paper describing an active production system to influence the state of active research in any industry. Dynamo is one of those seminal distributed systems papers that solves the problem of a highly available and fault-tolerant database in an elegant way.
+  
+  **Key Contributions:**
+  - Consistent hashing for data partitioning
+  - Vector clocks for versioning
+  - Gossip-based membership protocol
+  - Sloppy quorum and hinted handoff
+  
+  **Impact:**
+  Dynamo paved the way for systems like Cassandra and many other AP systems (available and partition-tolerant in the CAP theorem) using consistent hashing.
+</Accordion>
+
+[Read Dynamo Paper](https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf)
+
+## Google's Storage Systems
+
+<AccordionGroup>
+  <Accordion title="Bigtable: Distributed Storage for Structured Data">
+    Bigtable is a distributed storage system for managing structured data that is designed to scale to a very large size: petabytes of data across thousands of commodity servers.
+    
+    **Key Features:**
+    - Sparse, distributed, persistent multi-dimensional sorted map
+    - Data indexed by row key, column key, and timestamp
+    - Built on top of GFS
+    - Automatic data sharding across tablets
+    
+    [Read Bigtable Paper](http://static.googleusercontent.com/media/research.google.com/en//archive/bigtable-osdi06.pdf)
+  </Accordion>
+  
+  <Accordion title="Google File System (GFS)">
+    GFS is a scalable distributed file system for large distributed data-intensive applications. It provides fault tolerance while running on inexpensive commodity hardware.
+    
+    **Design Principles:**
+    - Component failures are the norm
+    - Files are huge by traditional standards
+    - Most files are mutated by appending new data
+    - Co-designing applications and file system API benefits the overall system
+    
+    [Read GFS Paper](http://static.googleusercontent.com/external_content/untrusted_dlcp/research.google.com/en/us/archive/gfs-sosp2003.pdf)
+  </Accordion>
+</AccordionGroup>
+
+## Open Source Systems
+
+### Cassandra
+
+<Note>
+Cassandra is a decentralized structured storage system inspired heavily by Dynamo, combining Dynamo's partitioning and replication techniques with Bigtable's data model.
+</Note>
+
+**Key Characteristics:**
+- Peer-to-peer architecture (no single point of failure)
+- Elastic scalability
+- Tunable consistency
+- Column-family data model
+- Eventual consistency with tunable trade-offs
+
+[Read Cassandra Paper](http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.161.6751&rep=rep1&type=pdf)
+
+### CRUSH & Ceph
+
+<Accordion title="CRUSH: Controlled, Scalable, Decentralized Placement">
+  CRUSH (Controlled Replication Under Scalable Hashing) is a scalable pseudo-random data distribution function designed for distributed object-based storage systems.
+  
+  **Purpose:**
+  - Basis for the Ceph distributed storage system
+  - Deterministic placement of replicated data
+  - Minimal data migration when cluster changes
+  
+  **Resources:**
+  - [CRUSH Paper](http://www.ssrc.ucsc.edu/Papers/weil-sc06.pdf)
+  - [RADOS Architecture](http://ceph.com/papers/weil-rados-pdsw07.pdf) - The underlying architecture of Ceph
+</Accordion>
+
+## Learning Path
+
+<Steps>
+  <Step title="Start with Dynamo">
+    Understand the principles of highly available key-value stores and consistent hashing
+  </Step>
+  
+  <Step title="Study Google's Systems">
+    Read both GFS and Bigtable to understand how Google built scalable storage infrastructure
+  </Step>
+  
+  <Step title="Explore Cassandra">
+    See how Dynamo's principles were combined with Bigtable's data model in an open-source system
+  </Step>
+  
+  <Step title="Deep Dive into Ceph">
+    Learn about modern distributed storage with CRUSH and RADOS
+  </Step>
+</Steps>
+
+<Tip>
+These papers are best read in conjunction with understanding the CAP theorem and the trade-offs between consistency, availability, and partition tolerance.
+</Tip>

@@ -1,0 +1,178 @@
+---
+title: 'Messaging Systems'
+description: 'Core concepts and papers on distributed messaging and log-based architectures'
+icon: 'message'
+---
+
+<Info>
+Messaging systems are fundamental to distributed systems, enabling asynchronous communication and data flow between components. At the heart of most distributed systems lies the concept of a log.
+</Info>
+
+## Essential Readings
+
+These resources cover the foundational concepts of distributed messaging systems and the log abstraction that unifies many distributed system architectures.
+
+<CardGroup cols={2}>
+  <Card title="The Log" icon="scroll" href="http://engineering.linkedin.com/distributed-systems/log-what-every-software-engineer-should-know-about-real-time-datas-unifying">
+    What every software engineer should know about real-time data's unifying abstraction
+  </Card>
+  
+  <Card title="Kafka" icon="stream" href="http://notes.stephenholiday.com/Kafka.pdf">
+    A distributed messaging system for log processing
+  </Card>
+</CardGroup>
+
+## The Log: A Unifying Abstraction
+
+<Note>
+This is a somewhat long read, but covers brilliantly the concept of logs, which are at the heart of most distributed systems.
+</Note>
+
+The log is perhaps the most fundamental data structure in distributed systems. Understanding logs is essential for understanding databases, replication, consensus, and distributed data processing.
+
+### What is a Log?
+
+A log is an append-only, totally-ordered sequence of records ordered by time. This simple concept underlies many distributed systems and is the foundation for:
+
+<CardGroup cols={2}>
+  <Card title="Data Integration" icon="arrows-split-up-and-left">
+    Making all data from all systems available in all places
+  </Card>
+  
+  <Card title="Real-time Processing" icon="bolt">
+    Computing derived data streams and views
+  </Card>
+  
+  <Card title="Distributed Systems Internals" icon="gears">
+    Replication, consensus, and coordination
+  </Card>
+  
+  <Card title="Event Sourcing" icon="clock-rotate-left">
+    Recording state changes as a sequence of events
+  </Card>
+</CardGroup>
+
+### Key Concepts from "The Log"
+
+<AccordionGroup>
+  <Accordion title="Logs in Databases">
+    Database systems use logs extensively:
+    - **Write-ahead log (WAL)**: Records all changes before applying them
+    - **Transaction log**: Maintains atomicity and durability
+    - **Replication log**: Keeps replicas in sync
+    
+    The log is the principal mechanism for data consistency and replication in databases.
+  </Accordion>
+  
+  <Accordion title="Logs in Distributed Systems">
+    In distributed systems, logs serve as:
+    - A mechanism for ordering events across different machines
+    - The basis for state machine replication
+    - A durable queue for asynchronous communication
+    - A source of truth that can be replayed
+  </Accordion>
+  
+  <Accordion title="The Log as a Message Queue">
+    Traditional message queues and the log abstraction serve similar purposes but with different guarantees:
+    - Logs provide total ordering
+    - Logs are persistent and replayable
+    - Multiple consumers can read from the same log independently
+    - Logs scale horizontally through partitioning
+  </Accordion>
+</AccordionGroup>
+
+[Read: The Log - What every software engineer should know about real-time data's unifying abstraction](http://engineering.linkedin.com/distributed-systems/log-what-every-software-engineer-should-know-about-real-time-datas-unifying)
+
+## Apache Kafka
+
+<Accordion title="Kafka: Distributed Messaging for Log Processing">
+  Kafka is a distributed messaging system originally developed at LinkedIn that implements the log abstraction at scale.
+  
+  **Design Goals:**
+  - Persistent messaging with O(1) disk performance
+  - High throughput for both publishing and subscribing
+  - Explicit support for partitioning messages over Kafka servers
+  - Support for distributed consumption of messages
+  
+  **Architecture Highlights:**
+  - Topics are partitioned and replicated across brokers
+  - Producers append to the log
+  - Consumers maintain their own offset
+  - Designed for high-throughput, low-latency message delivery
+</Accordion>
+
+### Why Kafka Matters
+
+Kafka revolutionized how we think about messaging systems by:
+
+<Steps>
+  <Step title="Treating messages as a log">
+    Rather than deleting messages after consumption, Kafka retains them for a configurable period
+  </Step>
+  
+  <Step title="Making consumers responsible for their position">
+    Each consumer tracks its own offset in the log, enabling replay and multiple consumption patterns
+  </Step>
+  
+  <Step title="Optimizing for throughput">
+    Batch compression, efficient disk usage, and zero-copy transfer enable extremely high throughput
+  </Step>
+  
+  <Step title="Supporting stream processing">
+    The log abstraction naturally supports both messaging and stream processing workloads
+  </Step>
+</Steps>
+
+[Read Kafka Paper](http://notes.stephenholiday.com/Kafka.pdf)
+
+## Use Cases
+
+<CardGroup cols={2}>
+  <Card title="Event Streaming" icon="water">
+    Capture and process events in real-time as they occur
+  </Card>
+  
+  <Card title="Log Aggregation" icon="file-lines">
+    Collect logs from multiple services into a centralized system
+  </Card>
+  
+  <Card title="Stream Processing" icon="diagram-project">
+    Transform and analyze data streams in real-time
+  </Card>
+  
+  <Card title="Commit Log" icon="code-commit">
+    Use as an external commit log for distributed systems
+  </Card>
+  
+  <Card title="Data Integration" icon="diagram-next">
+    Synchronize data between different systems and databases
+  </Card>
+  
+  <Card title="Metrics & Monitoring" icon="chart-line">
+    Collect and process operational metrics at scale
+  </Card>
+</CardGroup>
+
+## Learning Path
+
+<Steps>
+  <Step title="Understand the Log Abstraction">
+    Start with "The Log" article to grasp the fundamental concepts that underpin distributed messaging
+  </Step>
+  
+  <Step title="Study Kafka's Architecture">
+    Read the Kafka paper to see how the log abstraction is implemented at scale
+  </Step>
+  
+  <Step title="Explore Related Systems">
+    Investigate other log-based systems like Apache Pulsar, Amazon Kinesis, and NATS Streaming
+  </Step>
+  
+  <Step title="Apply the Concepts">
+    Implement event-driven architectures using these principles in your own systems
+  </Step>
+</Steps>
+
+<Tip>
+The log abstraction is one of the most powerful unifying concepts in distributed systems. Understanding it deeply will illuminate many other distributed system patterns and architectures.
+</Tip>

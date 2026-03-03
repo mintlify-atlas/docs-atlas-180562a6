@@ -1,0 +1,116 @@
+---
+title: 'Fundamental Papers'
+description: 'Essential reading for understanding distributed systems'
+icon: 'book'
+---
+
+<Note>
+These papers are considered quintessential reading for anyone working with distributed systems. They establish foundational concepts that appear throughout distributed systems literature.
+</Note>
+
+## Essential Papers
+
+The following papers represent the foundational knowledge every distributed systems engineer should understand.
+
+<CardGroup cols={2}>
+  <Card title="Time, Clocks and Ordering of Events" icon="clock" href="http://research.microsoft.com/en-us/um/people/lamport/pubs/time-clocks.pdf">
+    Lamport's quintessential distributed systems primer on logical clocks and event ordering
+  </Card>
+  
+  <Card title="Session Guarantees for Weakly Consistent Replicated Data" icon="handshake" href="http://www.cs.utexas.edu/~dahlin/Classes/GradOS/papers/SessionGuaranteesPDIS.pdf">
+    A 1994 paper establishing standard vocabulary for eventually consistent systems
+  </Card>
+  
+  <Card title="CAP Theorem" icon="triangle-exclamation" href="http://en.wikipedia.org/wiki/CAP_theorem">
+    The fundamental theorem about trade-offs in distributed systems
+  </Card>
+  
+  <Card title="FLP Impossibility Result" icon="ban" href="https://groups.csail.mit.edu/tds/papers/Lynch/jacm85.pdf">
+    Proof that consensus is impossible in asynchronous systems with even one faulty process
+  </Card>
+</CardGroup>
+
+## Lamport's Time and Clocks
+
+**[Times, Clocks and Ordering of Events in Distributed Systems](http://research.microsoft.com/en-us/um/people/lamport/pubs/time-clocks.pdf)**
+
+This is Leslie Lamport's seminal paper that establishes the foundations for understanding time and ordering in distributed systems. It introduces the concept of logical clocks and the "happens-before" relationship, which are fundamental to reasoning about distributed computations.
+
+<Accordion title="Why This Paper Matters">
+This paper is considered the quintessential distributed systems primer. Nearly all of Lamport's work is influential, but this particular paper is essential reading because it:
+- Introduces logical clocks as a way to order events without synchronized physical clocks
+- Defines the "happens-before" relationship (→)
+- Provides the foundation for understanding causality in distributed systems
+- Establishes concepts that appear throughout distributed systems literature
+</Accordion>
+
+## Session Guarantees for Weak Consistency
+
+**[Session Guarantees for Weakly Consistent Replicated Data](http://www.cs.utexas.edu/~dahlin/Classes/GradOS/papers/SessionGuaranteesPDIS.pdf)**
+
+This 1994 paper discusses various recommendations for session guarantees in eventually consistent systems. It established much of the standard vocabulary used in distributed systems papers today.
+
+<Accordion title="Key Concepts">
+The paper introduces several important guarantees that are now standard terminology:
+- **Monotonic Reads**: If a process reads a value, subsequent reads will never return earlier values
+- **Read Your Writes**: A process will always see its own writes in subsequent reads
+- **Writes Follow Reads**: Writes are ordered after reads that causally precede them
+- **Monotonic Writes**: Writes from a single process are applied in the order they were made
+</Accordion>
+
+## CAP Theorem
+
+**[CAP Theorem](http://en.wikipedia.org/wiki/CAP_theorem)** | **[Plain English Explanation](http://ksat.me/a-plain-english-introduction-to-cap-theorem)**
+
+The CAP theorem states that in a distributed system, you can only guarantee two of the following three properties:
+- **Consistency**: All nodes see the same data at the same time
+- **Availability**: Every request receives a response
+- **Partition Tolerance**: The system continues to operate despite network partitions
+
+<Warning>
+Understanding CAP is essential before starting work on distributed systems. It explains fundamental trade-offs that affect every architectural decision.
+</Warning>
+
+## FLP Impossibility
+
+**[Impossibility of Distributed Consensus with One Faulty Process](https://groups.csail.mit.edu/tds/papers/Lynch/jacm85.pdf)** | **[Easier Blog Post](http://the-paper-trail.org/blog/a-brief-tour-of-flp-impossibility/)**
+
+The FLP Impossibility Result (named after Fischer, Lynch, and Paterson) proves that in an asynchronous distributed system, consensus is impossible if even a single process can fail. This is a fundamental theoretical result that shapes practical distributed system design.
+
+<Accordion title="Practical Implications">
+While FLP proves consensus is theoretically impossible in purely asynchronous systems with failures, practical systems work around this by:
+- Adding timeouts (partial synchrony)
+- Using randomization
+- Accepting that consensus might not always be reached
+- Using algorithms like Paxos and Raft that work in practice despite theoretical impossibility
+</Accordion>
+
+## Fallacies of Distributed Computing
+
+**[Fallacies of Distributed Computing](http://en.wikipedia.org/wiki/Fallacies_of_distributed_computing)**
+
+Before diving deep into distributed systems, understand these common false assumptions:
+
+<Warning>
+Expect things to break, **everything**. The fallacies remind us that:
+1. The network is NOT reliable
+2. Latency is NOT zero
+3. Bandwidth is NOT infinite
+4. The network is NOT secure
+5. Topology does NOT stay constant
+6. There is NOT one administrator
+7. Transport cost is NOT zero
+8. The network is NOT homogeneous
+</Warning>
+
+## Additional Resources
+
+<CardGroup cols={1}>
+  <Card title="Distributed Systems Theory for the Distributed Engineer" icon="compass" href="http://the-paper-trail.org/blog/distributed-systems-theory-for-the-distributed-systems-engineer/">
+    A BFS (breadth-first search) approach to learning distributed systems. Many papers in this guide overlap with other sections.
+  </Card>
+  
+  <Card title="An Introduction to Distributed Systems" icon="graduation-cap" href="https://github.com/aphyr/distsys-class">
+    @aphyr's excellent introduction to distributed systems
+  </Card>
+</CardGroup>

@@ -1,0 +1,237 @@
+---
+title: 'Programming Models'
+description: 'Abstractions and languages for building distributed systems'
+icon: 'code'
+---
+
+<Info>
+Programming models provide abstractions that make it easier to reason about and build distributed systems. These papers explore different approaches to distributed programming.
+</Info>
+
+## Essential Papers
+
+These papers introduce innovative programming models and abstractions for distributed computing.
+
+<CardGroup cols={2}>
+  <Card title="Distributed Programming Model" icon="network-wired" href="http://web.cs.ucdavis.edu/~pandey/Research/Papers/icdcs01.pdf">
+    Foundational concepts for distributed programming
+  </Card>
+  
+  <Card title="PSync Language" icon="arrows-rotate" href="http://www.di.ens.fr/~cezarad/popl16.pdf">
+    A partially synchronous language for fault-tolerant distributed algorithms
+  </Card>
+  
+  <Card title="Programming Models Course" icon="graduation-cap" href="http://heather.miller.am/teaching/cs7680/">
+    Comprehensive course on programming models for distributed computing
+  </Card>
+  
+  <Card title="Logic and Lattices" icon="diagram-project" href="http://db.cs.berkeley.edu/papers/UCB-lattice-tr.pdf">
+    Using logic and lattices for distributed programming
+  </Card>
+</CardGroup>
+
+## Distributed Programming Model
+
+<Accordion title="Overview of Distributed Programming">
+  This foundational paper explores the core concepts and challenges in distributed programming, including:
+  
+  **Key Topics:**
+  - Communication primitives in distributed systems
+  - Synchronization mechanisms
+  - Consistency models
+  - Fault tolerance considerations
+  
+  Understanding these fundamentals is essential before diving into specific programming models and languages.
+</Accordion>
+
+[Read Distributed Programming Model Paper](http://web.cs.ucdavis.edu/~pandey/Research/Papers/icdcs01.pdf)
+
+## PSync: Partially Synchronous Language
+
+<Note>
+PSync is a domain-specific language for writing fault-tolerant distributed algorithms with a focus on clarity and correctness.
+</Note>
+
+### What is PSync?
+
+PSync is a programming language designed specifically for fault-tolerant distributed algorithms. It operates in a partially synchronous model, bridging the gap between synchronous and asynchronous systems.
+
+<AccordionGroup>
+  <Accordion title="Key Features">
+    **Language Design:**
+    - High-level abstractions for distributed algorithms
+    - Built-in support for rounds and message passing
+    - Automatic handling of common fault-tolerance patterns
+    - Verification-friendly semantics
+    
+    **Synchrony Model:**
+    - Partial synchrony assumptions
+    - Bounded message delays (eventually)
+    - Suitable for consensus and agreement protocols
+  </Accordion>
+  
+  <Accordion title="Use Cases">
+    PSync is particularly well-suited for:
+    - Consensus algorithms (like Paxos variants)
+    - Byzantine fault-tolerant protocols
+    - Leader election algorithms
+    - Distributed agreement protocols
+    
+    The language makes it easier to express and verify these algorithms correctly.
+  </Accordion>
+</AccordionGroup>
+
+### Resources
+
+<CardGroup cols={2}>
+  <Card title="Paper" icon="file-pdf" href="http://www.di.ens.fr/~cezarad/popl16.pdf">
+    Read the POPL 2016 paper on PSync
+  </Card>
+  
+  <Card title="Conference Talk" icon="video" href="https://www.youtube.com/watch?v=jxfq9_L9T1U&t=51s">
+    Watch the conference presentation
+  </Card>
+</CardGroup>
+
+## Logic and Lattices for Distributed Programming
+
+<Accordion title="Bloom Language and CALM Theorem">
+  This research from UC Berkeley explores using declarative logic and lattice theory for distributed programming.
+  
+  **Core Concepts:**
+  - **CALM Theorem**: Consistency As Logical Monotonicity
+  - Programs that are logically monotonic are eventually consistent without coordination
+  - Lattices provide a mathematical foundation for conflict-free replicated data
+  
+  **Practical Impact:**
+  - Influenced the design of CRDTs (Conflict-free Replicated Data Types)
+  - Provides formal basis for reasoning about consistency
+  - Enables deterministic distributed programming
+</Accordion>
+
+### Why Lattices Matter
+
+<Steps>
+  <Step title="Mathematical Foundation">
+    Lattices provide a rigorous mathematical framework for reasoning about distributed state
+  </Step>
+  
+  <Step title="Monotonicity">
+    Monotonic operations don't require coordination, enabling better performance
+  </Step>
+  
+  <Step title="Composability">
+    Lattice operations compose naturally, making it easier to build complex systems
+  </Step>
+  
+  <Step title="Verification">
+    Formal properties make it easier to verify correctness of distributed programs
+  </Step>
+</Steps>
+
+[Read Logic and Lattices Paper](http://db.cs.berkeley.edu/papers/UCB-lattice-tr.pdf)
+
+## Programming Models Course
+
+<Note>
+For a comprehensive overview of programming models for distributed computing, check out this course by Heather Miller.
+</Note>
+
+The course covers:
+
+<CardGroup cols={2}>
+  <Card title="Shared Memory Models" icon="memory">
+    Understanding different consistency models and memory semantics
+  </Card>
+  
+  <Card title="Message Passing" icon="envelopes-bulk">
+    Actor models, CSP, and other message-passing abstractions
+  </Card>
+  
+  <Card title="Data-Centric Models" icon="database">
+    Programming with distributed data structures and CRDTs
+  </Card>
+  
+  <Card title="Declarative Models" icon="code">
+    Logic programming and dataflow approaches to distribution
+  </Card>
+</CardGroup>
+
+[Visit Course Website](http://heather.miller.am/teaching/cs7680/)
+
+## Comparison of Programming Models
+
+<AccordionGroup>
+  <Accordion title="Imperative vs Declarative">
+    **Imperative Models:**
+    - Explicit control flow and state management
+    - Examples: Traditional RPC, message passing
+    - More control but higher complexity
+    
+    **Declarative Models:**
+    - Specify what to compute, not how
+    - Examples: Logic programming, dataflow
+    - Less control but simpler reasoning
+  </Accordion>
+  
+  <Accordion title="Synchronous vs Asynchronous">
+    **Synchronous Models:**
+    - Bounded message delays
+    - Simpler to reason about
+    - Less realistic for internet-scale systems
+    
+    **Partially Synchronous:**
+    - Eventually bounded delays (like PSync)
+    - Balance between simplicity and realism
+    - Suitable for many practical algorithms
+    
+    **Asynchronous Models:**
+    - No timing assumptions
+    - Most realistic but most challenging
+    - Requires careful handling of uncertainty
+  </Accordion>
+  
+  <Accordion title="Coordination-Free vs Coordination-Based">
+    **Coordination-Free:**
+    - Based on monotonic operations and lattices
+    - Eventually consistent
+    - High performance, no blocking
+    
+    **Coordination-Based:**
+    - Uses consensus and synchronization
+    - Strong consistency guarantees
+    - May require blocking and reduce availability
+  </Accordion>
+</AccordionGroup>
+
+## Modern Trends
+
+<CardGroup cols={3}>
+  <Card title="CRDTs" icon="merge">
+    Conflict-free data types inspired by lattice theory
+  </Card>
+  
+  <Card title="Actor Models" icon="users">
+    Encapsulated state with message passing (Akka, Orleans)
+  </Card>
+  
+  <Card title="Reactive Streams" icon="water">
+    Asynchronous stream processing with backpressure
+  </Card>
+  
+  <Card title="Choreography" icon="diagram-project">
+    Decentralized workflow coordination
+  </Card>
+  
+  <Card title="Serverless" icon="cloud">
+    Event-driven, stateless function composition
+  </Card>
+  
+  <Card title="Edge Computing" icon="location-dot">
+    Geo-distributed programming models
+  </Card>
+</CardGroup>
+
+<Tip>
+The choice of programming model significantly impacts the complexity, performance, and correctness of your distributed system. Understanding different models helps you choose the right abstraction for your specific problem.
+</Tip>

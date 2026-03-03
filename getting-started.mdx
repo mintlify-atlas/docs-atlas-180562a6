@@ -1,0 +1,88 @@
+---
+title: Getting Started
+description: Essential readings to kickstart your distributed systems learning journey
+---
+
+# Bootcamp: Start Here
+
+Read these foundational resources before diving deeper into distributed systems. These materials introduce the core concepts, limitations, and theoretical foundations that underpin all distributed systems.
+
+<Note>
+  These resources are carefully selected to give you a breadth-first understanding of distributed systems before exploring specialized topics.
+</Note>
+
+## Learning Path
+
+<Steps>
+  <Step title="Understand the CAP Theorem">
+    Start with the fundamental trade-off in distributed systems: Consistency, Availability, and Partition tolerance.
+    
+    - [CAP Theorem (Wikipedia)](http://en.wikipedia.org/wiki/CAP_theorem) - The formal definition
+    - [Plain English Explanation](http://ksat.me/a-plain-english-introduction-to-cap-theorem) - A more accessible introduction
+    
+    The CAP theorem states that a distributed system can only guarantee two out of three properties: Consistency, Availability, and Partition tolerance. Understanding this trade-off is crucial for designing distributed systems.
+  </Step>
+
+  <Step title="Learn the Fallacies of Distributed Computing">
+    [Fallacies of Distributed Computing](http://en.wikipedia.org/wiki/Fallacies_of_distributed_computing)
+    
+    Expect things to break, **everything**. The network is not reliable, latency is not zero, bandwidth is not infinite, and the network is not secure. These fallacies represent common false assumptions developers make when building distributed systems.
+    
+    <Tip>
+      Keep these fallacies in mind when designing any distributed system. They'll save you from common pitfalls.
+    </Tip>
+  </Step>
+
+  <Step title="Study Distributed Systems Theory">
+    [Distributed Systems Theory for the Distributed Systems Engineer](http://the-paper-trail.org/blog/distributed-systems-theory-for-the-distributed-systems-engineer/)
+    
+    Most of the papers and books in this blog might reappear in this list again. It provides a breadth-first search approach to distributed systems, covering the theoretical foundations that every distributed systems engineer should know.
+  </Step>
+
+  <Step title="Grasp the FLP Impossibility Result">
+    Understanding what's impossible is as important as knowing what's possible.
+    
+    - [FLP Impossibility Result (Original Paper)](https://groups.csail.mit.edu/tds/papers/Lynch/jacm85.pdf) - The formal proof
+    - [A Brief Tour of FLP Impossibility (Blog Post)](http://the-paper-trail.org/blog/a-brief-tour-of-flp-impossibility/) - An easier explanation to follow along
+    
+    The FLP impossibility result proves that in an asynchronous network with even one faulty process, it's impossible to guarantee consensus. This fundamental limitation shapes how distributed consensus algorithms are designed.
+  </Step>
+
+  <Step title="Take an Introduction Course">
+    [An Introduction to Distributed Systems](https://github.com/aphyr/distsys-class)
+    
+    Kyle Kingsbury's (@aphyr) excellent introduction to distributed systems provides a comprehensive overview with practical examples. This course covers consistency models, consensus, distributed storage, and testing distributed systems.
+    
+    <Note>
+      @aphyr is also the creator of Jepsen, a framework for testing distributed systems that has uncovered bugs in many popular databases.
+    </Note>
+  </Step>
+</Steps>
+
+## Why Start Here?
+
+These bootcamp resources establish the mental models you need to reason about distributed systems:
+
+1. **CAP Theorem** teaches you about fundamental trade-offs
+2. **Fallacies** ground you in the reality of unreliable networks
+3. **Theory overview** gives you a map of the landscape
+4. **FLP Impossibility** shows you the theoretical boundaries
+5. **Introduction course** ties it all together with practical context
+
+<Tip>
+  Don't rush through these materials. Take time to understand each concept deeply before moving on to specialized topics like consensus algorithms, storage systems, or messaging.
+</Tip>
+
+## Next Steps
+
+After completing the bootcamp:
+
+- Explore specific **Papers** on topics like consensus (Paxos, Raft), storage (Dynamo, Bigtable), or messaging (Kafka)
+- Read **Books** for deeper theoretical understanding
+- Take **Courses** from universities like MIT or ETH Zurich
+- Follow **Blogs** to see how theory applies in production systems
+- Use **Testing frameworks** like Jepsen to verify your own distributed systems
+
+<Note>
+  Remember: distributed systems are hard. Expect to revisit these foundational concepts many times as you encounter them in different contexts.
+</Note>

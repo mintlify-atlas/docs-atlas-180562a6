@@ -1,0 +1,68 @@
+---
+title: Testing and Verification
+description: Frameworks and resources for testing and formally verifying distributed systems
+---
+
+<Note>
+While designing distributed systems are hard enough, testing them is even harder.
+</Note>
+
+## Testing Frameworks
+
+### Jepsen
+
+[Jepsen](https://github.com/jepsen-io/jepsen) is a framework for distributed systems verification, with fault injection. It's become a quintessential addition to any distributed systems reading list, along with the accompanying blog posts that document real-world testing of production systems.
+
+<CardGroup cols={2}>
+  <Card title="Jepsen Framework" icon="flask" href="https://github.com/jepsen-io/jepsen">
+    A framework for distributed systems verification with fault injection capabilities
+  </Card>
+  <Card title="Jepsen Blog Posts" icon="blog" href="https://aphyr.com/tags/Distributed-Systems">
+    Real-world analyses of distributed systems using Jepsen
+  </Card>
+</CardGroup>
+
+## Formal Verification
+
+### Verdi
+
+[Verdi](http://verdi.uwplse.org/) is a framework for implementing and formally verifying distributed systems. It provides rigorous mathematical proofs of correctness for distributed algorithms.
+
+<Card title="Verdi Framework" icon="check-circle" href="http://verdi.uwplse.org/">
+  A Framework for Implementing and Formally Verifying Distributed Systems
+</Card>
+
+<Tip>
+Read the [Verdi paper](http://verdi.uwplse.org/verdi.pdf) for detailed insights into formal verification techniques.
+</Tip>
+
+## Comprehensive Testing Resources
+
+A curated list of [testing distributed systems](https://asatarin.github.io/testing-distributed-systems/) provides extensive resources including:
+
+- Testing approaches from major companies:
+  - Google
+  - Amazon
+  - Netflix
+  - Microsoft
+  - Dropbox
+  - And many others
+- Research papers on distributed systems testing
+- Tools and methodologies
+- Real-world case studies
+
+<CardGroup cols={1}>
+  <Card title="Testing Distributed Systems" icon="list" href="https://asatarin.github.io/testing-distributed-systems/">
+    Comprehensive collection of testing materials from industry leaders and academic research
+  </Card>
+</CardGroup>
+
+## Additional Reading
+
+<Warning>
+Distributed systems testing requires careful consideration of failure modes, network partitions, and timing issues that don't occur in single-machine systems.
+</Warning>
+
+For more insights on the challenges of testing distributed systems, check out:
+
+- [Distributed Systems Testing: The Lost World](http://tagide.com/blog/research/distributed-systems-testing-the-lost-world/) - A well-researched blog post covering various approaches and papers on testing distributed systems
