@@ -1,0 +1,80 @@
+{
+  "projectType": "general",
+  "projectName": "Awesome Distributed Systems",
+  "projectDescription": "A curated collection of resources to learn about distributed systems theory and practice.",
+  "theme": "aspen",
+  "primaryColor": "#1e40af",
+  "lightColor": "#3b82f6",
+  "darkColor": "#1e3a8a",
+  "navigation": {
+    "groups": [
+      {
+        "group": "Overview",
+        "pages": [
+          "introduction",
+          "getting-started"
+        ]
+      },
+      {
+        "group": "Learning Resources",
+        "pages": [
+          "resources/books",
+          "resources/courses",
+          "resources/videos"
+        ]
+      },
+      {
+        "group": "Core Concepts",
+        "pages": [
+          "concepts/fundamentals",
+          "concepts/consensus",
+          "concepts/time-and-ordering"
+        ]
+      },
+      {
+        "group": "System Types",
+        "pages": [
+          "systems/storage-databases",
+          "systems/messaging",
+          "systems/programming-models"
+        ]
+      },
+      {
+        "group": "Operations",
+        "pages": [
+          "operations/testing-verification",
+          "operations/monitoring-tracing"
+        ]
+      },
+      {
+        "group": "Community",
+        "pages": [
+          "community/blogs",
+          "community/research",
+          "community/reading-lists"
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Curated papers on distributed systems fundamentals",
+    "Comprehensive collection of books and courses",
+    "Classic papers by Lamport and other pioneers",
+    "Practical resources on consensus algorithms (Paxos, Raft)",
+    "Real-world system architectures (Dynamo, Bigtable, Kafka)",
+    "Testing and verification frameworks (Jepsen)",
+    "Academic research and industry blogs"
+  ],
+  "publicApiSurface": [
+    "CAP Theorem",
+    "Lamport's Time, Clocks and Ordering",
+    "Paxos Consensus Algorithm",
+    "Raft Consensus Algorithm",
+    "Byzantine Fault Tolerance",
+    "Dynamo: Amazon's Key-Value Store",
+    "Bigtable: Google's Distributed Storage",
+    "Kafka: Distributed Messaging",
+    "Conflict-free Replicated Data Types (CRDTs)",
+    "FLP Impossibility Result"
+  ]
+}
